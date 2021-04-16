@@ -1,6 +1,16 @@
 # Category properties
 
-## Type
+Category properties.
+
+```
+;;Property=Value
+```
+
+# General properties
+
+All [general properties](https://github.com/sceleri/settings/wiki/RainDoc-0.-syntax) apply.
+
+# Type
 
 **Type can only be declared with the category declaration.**
 
@@ -26,17 +36,7 @@ About categories are usually used as the first category, with Info variables to 
 
 Topic categories are usually used as dividers in the category list. The variables inside are rendered in case you want to use a Topic category as the first category.
 
-## Name
-
-`;;Name=<value>`
-
-Name is the category title both on its page and on the category list.
-
-## Description
-
-`;;Description=<value>`
-
-## Icon
+# Icon
 
 `;;Icon=[\x<hex>]`
 
