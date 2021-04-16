@@ -16,9 +16,9 @@ All [general properties](https://github.com/sceleri/settings/wiki/RainDoc-1.-gen
 
 `;@<Type>`
 
-Type controls how the category will be built and how it will appear in the left panel category list. Types include: "Default", "About", "Topic"
+Type controls how the category will be displayed in the category list. Types include: "Default", "About", "Topic"
 
-If Type is left empty, Settings will assume the category is of the Default type.
+If Type is left empty, Settings will use Default.
 
 #### Default:
 * The list item for Default categories is clickable.
