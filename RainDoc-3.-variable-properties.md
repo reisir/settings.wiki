@@ -1,7 +1,5 @@
 # Variable properties
 
-Variable properties.
-
 ```
 ;;Property=Value
 ```
