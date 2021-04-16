@@ -8,7 +8,7 @@ Category properties.
 
 # General properties
 
-All [general properties](https://github.com/sceleri/settings/wiki/RainDoc-0.-syntax) apply.
+All [general properties](https://github.com/sceleri/settings/wiki/RainDoc-1.-general-properties) apply.
 
 # Type
 
