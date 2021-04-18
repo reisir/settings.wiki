@@ -11,7 +11,7 @@ First, define your about category.
 
 This is the minimum you need for any category.
 
-Then for the first real category and it's variables:
+Then define the first real category and it's variables:
 
 ```ini
 ;@Default | Name Font
@@ -23,9 +23,9 @@ FontColor=0,0,0
 AccurateText=1
 ```
 
-This will generate a new page called Font and put all of the variables below it on that page. 
+Settings will generate a page called Font and put all of the variables in that category on that page. All variables declared after `;@Font` belong to that category.
 
-Here's the full example.inc file that Settings ships with. You can copy the declarations from it or read the wiki pages for all possible category and variable properties
+Here's a full example variable file that's also included in Settings. You can copy the declarations from it or read the wiki pages for all possible category and variable properties (they're not all used in the example)
 
 ```ini
 [Variables]
@@ -35,11 +35,11 @@ Link=https://github.com/sceleri/settings/wiki
 
 ;@Topic | Name Personalization
 ;@Default | Name Font | Icon [\xE986]
-;?String | Name Font face | Description The font used throughout the skin | DefaultValue Segoe UI
+;?String | Name Font face | Description The font used throughout the skin
 FontFace=Segoe UI
-;?Color | Name Font color | DefaultValue 0,0,0 | Description Colour of all text elements
+;?Color | Name Font color | Description Colour of all text elements
 FontColor=43,43,43
-;?String | Name Font size | Description The size of all text elements | DefaultValue 18
+;?String | Name Font size | Description The size of all text elements
 FontSize=12
 
 ;@Topic | Name Skin settings
@@ -49,7 +49,7 @@ SkinHeight=300
 ;?Integer | Name Width
 SkinWidth=400
 ;@Default | Name Miscellanious
-;?Toggle | Name Enable automatic sizing | DefaultValue 1
+;?Toggle | Name Enable automatic sizing 
 autosize=1
 ```
 
