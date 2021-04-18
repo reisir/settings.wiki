@@ -1,5 +1,7 @@
 The base identifiers for categories and variables are `;@` and `;?`, respectively.
 
+Properties are defined with pipe syntax `;?String | Property Value | Property Value `. Property values can contain spaces.
+
 # Category
 
 ```;@Type | Property Value | Property Value```
