@@ -2,14 +2,13 @@
 
 # Quick-start tutorial
 
-First, define your about category.
+First, define your about category under `[Variables]`
 
 ```ini
-[Variables]
 ;@About | Name Example
 ```
 
-This is the minimum you need for any category.
+This is the minimum you need for an about category.
 
 Then define the first real category and it's variables:
 
@@ -25,7 +24,7 @@ AccurateText=1
 
 Settings will generate a page called Font and put all of the variables in that category on that page. All variables declared after `;@Font` belong to that category.
 
-Here's a full example variable file that's also included in Settings. You can copy the declarations from it or read the wiki pages for all possible category and variable properties (they're not all used in the example)
+Here's a full example variable file that's also included in Settings. You can copy the declarations from it or read the [syntax](https://github.com/sceleri/settings/wiki/RainDoc-syntax) page for all possible category and variable properties (they're not all used in the example)
 
 ```ini
 [Variables]
