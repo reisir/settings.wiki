@@ -28,11 +28,11 @@ Here's a full example variable file that's also included in Settings. You can co
 
 ```ini
 [Variables]
-;@About | Name Example | Description Example settings skin generated from example.inc
+;@About | Name About | Description an example settings skin generated from example.inc
 ;?Info | Name Settings wiki | Link 1
 Link=https://github.com/sceleri/settings/wiki
 
-;@Topic | Name Personalization
+;@Topic | Name Personalization | Icon [\xE771]
 ;@Default | Name Font | Icon [\xE986]
 ;?String | Name Font face | Description The font used throughout the skin
 FontFace=Segoe UI
@@ -48,7 +48,7 @@ SkinHeight=300
 ;?Integer | Name Width
 SkinWidth=400
 ;@Default | Name Miscellanious
-;?Toggle | Name Enable automatic sizing 
+;?Toggle | Name Enable automatic sizing
 autosize=1
 ```
 
