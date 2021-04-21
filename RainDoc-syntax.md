@@ -117,30 +117,38 @@ Toggle variables rely on the value being 0 or 1 and Toggle variables will only c
 
 `;?Info`
 
-Info variables are special, they do not generate a way to control their value. As such, the key of the variable doesn't matter and can be reused. 
+Info variables are special, they do not generate a way to control their value.
 
-:warning: Be careful not to overwrite any variable you actually use in your skin.
+Instead, info variables create a string meter that displays the variable key and runs the value on click.
+
+This works surprisingly well since Rainmeter doesn't consider whitespace, nor `\`,`/`,`?` or any other character as invalid in variable keys.
 
 eg. 
 ```ini
-;?Info | Name Settings | Description a settings skin generator
-info= 
-;?Info | Name GitHub | Link 1
-info=https://github.com/sceleri/settings
-```
+;This generates a string meter that doesn't appear as selected when hovered over. It does run s_OnChangeAction though.
+;?Info | Name Settings | Link 0
+a settings skin generator=
 
-Known problems:
- * Clicking on an Info variable will always `["{Value}"]`, even if `|Link 0|`. 
+;This generates a string meter that shows "read on GitHub" and opens the wiki link when clicked.
+;?Info | Name Settings wiki | Link 1
+read on Github=https://github.com/sceleri/settings/wiki
+```
 
 ## Variable properties
 
 ### Link
 
-`| Link <0/1>|`
+`| Link <0 or 1>|`
 
-If Link is set to 1, the value of the variable will be underlined when it's hovered over.
+MouseOverActions:
+ * If Link is not set, the variable will be bolded and change colour to s_ActiveColor
+ * If Link is set to 1, the variable will be underlined and change colour to s_ActiveColor
+ * If Link is set to 0, all MouseOverActions are disabled.
 
-Link is 0 by default. 
+LeftMouseUpActions on Info variables:
+ * If Link is not set, the LeftMouseUpAction will be disabled
+ * If Link is set to 1, the LeftMouseUpAction will not be disabled
+ * If Link is set to 0, the LeftMouseUpAction will not be disabled. So leave the value of the variable empty. This behaviour is stupid and will be fixed.
 
 # Syntax caveats
 
