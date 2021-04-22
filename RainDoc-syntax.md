@@ -30,7 +30,7 @@ Variables will use the next uncommented line as their key and value.
 
 `|Name <value>|`
 
-`Name` is used for titles and the category list.
+`Name` is used for variable titles, category titles and the category list.
 
 ### Description
 
@@ -70,15 +70,17 @@ Topic categories are usually used as dividers in the category list.
 
 ## Category properties
 
+All [general properties](#general-properties) apply.
+
 ### Icon
 
 `|Icon [\x<hex>]|`
 
-Settings uses the Segoe MDL 2 Assets font for category icons.
+Settings uses the [Segoe MDL 2 Assets](https://docs.microsoft.com/en-us/windows/uwp/design/style/segoe-ui-symbol-font#how-do-i-get-this-font) font for Icons. You can change this from the internal settings (to [Font Awesome](https://fontawesome.com/) for example, but then you'll have to include Font Awesome in your skin).
 
-To get the 4-digit <hex> code, refer to [Microsoft's documentation](https://docs.microsoft.com/en-us/windows/uwp/design/style/segoe-ui-symbol-font)
+To get the <hex> code, refer to [Microsoft's documentation](https://docs.microsoft.com/en-us/windows/uwp/design/style/segoe-ui-symbol-font).
 
-You must include the opening `[\x` and closing `]` as shown in the syntax. If you just put in the 4 digit hex code, Rainmeter will treat it as a string and the Segoe MDL 2 font will not render anything.
+You must include the opening `[\x` and closing `]` as shown in the syntax. Notice that Rainmeter only accepts 4-digit hex codes (only emojis etc. are affected by this exclusion).
 
 ## Variable types
 
@@ -123,52 +125,45 @@ Instead, info variables create a string meter that displays the variable key and
 
 This works surprisingly well since Rainmeter doesn't consider whitespace, nor `\`,`/`,`?` or any other character as invalid in variable keys.
 
-eg. 
-```ini
-;This generates a string meter that doesn't appear as selected when hovered over. It does run s_OnChangeAction though.
-;?Info | Name Settings | Link 0
-a settings skin generator=
+## Variable properties
 
-;This generates a string meter that shows "read on GitHub" and opens the wiki link when clicked.
+All [general properties](#general-properties) apply.
+
+### Link
+
+`| Link <0 or 1 or unset>|`
+
+MouseOverActions on **any type** of variable:
+ * If Link is not set, the variable will be bolded and change colour to s_ActiveColor
+ * If Link is set to 0, all MouseOverActions are disabled.
+ * If Link is set to 1, the variable will be underlined and change colour to s_ActiveColor
+
+LeftMouseUpActions on **Info** variables:
+ * If Link is not set, the LeftMouseUpAction will be disabled
+ * If Link is set to 0, the LeftMouseUpAction will be disabled.
+ * If Link is set to 1, the LeftMouseUpAction will not be disabled
+
+eg: 
+```ini
+;This generates a string variable with a value that doesn't appear as selected when hovered over.
+;(but is able to be clicked)
+;?String| Name Font face | Link 0
+FontFace=Segoe UI
+
+;This generates an info variable with a value of "read on GitHub" and opens the wiki link when clicked.
 ;?Info | Name Settings wiki | Link 1
 read on Github=https://github.com/sceleri/settings/wiki
 ```
 
-## Variable properties
-
-### Link
-
-`| Link <0 or 1>|`
-
-MouseOverActions:
- * If Link is not set, the variable will be bolded and change colour to s_ActiveColor
- * If Link is set to 1, the variable will be underlined and change colour to s_ActiveColor
- * If Link is set to 0, all MouseOverActions are disabled.
-
-LeftMouseUpActions on Info variables:
- * If Link is not set, the LeftMouseUpAction will be disabled
- * If Link is set to 1, the LeftMouseUpAction will not be disabled
- * If Link is set to 0, the LeftMouseUpAction will not be disabled. So leave the value of the variable empty. This behaviour is stupid and will be fixed.
-
 # Syntax caveats
 
-You can use normal comments (lines that begin with `;`).
+You can use normal comments (lines that begin with `;`). Just avoid using `;@` and `;?` in the comment.
 
-Just avoid using `;@` and `;?` in the comment.
-
-You can use both `@` and `?` anywhere:
-
-* Comments
-   * `;idk why but if this variable isn't set the skin breaks???`
-* RainDoc properties
-   * `;@ | Name Miscellaneous | Description These are maybe useful?`
-   * `;?Info | Name Email | Description sceleri@zeppe.li`
-* Variables
-   * `WebParserRegex=(?siU)<Item>(.*)</Item>.*<Item>(.*)</Item>`
-
-Just don't use `;@` or `;?` in the comment, property or value.
+You can use both `@` and `?` anywhere in the variable file, in comments, properties, variable keys and even in variable values. Just don't use `;@` or `;?` in the comment, property or value.
 
 If a variable file has variables before the first category declaration, those variables are ignored. This could be called a feature.
 
-If the variable file doesn't contain a category declaration, Settings will log a very rude error.
+If a declared variable has undeclared variables under it, those variables are ignored. This could be called a feature.
+
+If the variable file doesn't contain a category declaration, Settings will log a very rude error. This will be replaced with defaulting the parser to String variables.
 
