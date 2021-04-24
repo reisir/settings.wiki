@@ -1,8 +1,4 @@
-The base identifiers for categories and variables are `;@` and `;?`, respectively.
-
-Properties are defined with pipe syntax `;?String | Property Value | Property Value`. Property values can contain spaces.
-
-# Category
+# Categories
 
 ```;@Type | Property Value | Property Value```
 
@@ -10,9 +6,9 @@ Categories will include all variables until the next category.
 
 [Category types](#category-types) : [Default](#default), [About](#about), [Topic](#topic)
 
-[Category properties](#category-properties) : [Name, Description](#general-properties), [Icon](#icon)
+[Category properties](#category-properties) : [Name, Description, Icon](#general-properties)
 
-# Variable
+# Variables
 
 ```;?Type | Property Value | Property Value```
 
@@ -20,9 +16,15 @@ Variables will use the next uncommented line as their key and value.
 
 [Variable types](#variable-types) : [String](#integer), [Integer](#integer), [Color](#color), [Toggle](#toggle), [Info](#info)
 
-[Variable properties](#variable-properties) :  [Name, Description](#general-properties), [Link](#link)
+[Variable properties](#variable-properties) :  [Name, Description, Icon](#general-properties), [Link](#link)
 
 # Properties
+
+Properties are defined with pipe syntax eg. `;?String | Name <name> | Description <long description> | Property Value | Property Value`
+
+Property values can contain spaces. 
+
+Any string after `|` until the next ` ` space is parsed as a property key. This is useful for creating your own Templates (will write a guide on this later)
 
 ## General properties
 
@@ -38,92 +40,19 @@ Variables will use the next uncommented line as their key and value.
 
 `|Description <value>|`
 
-## Type 
-
-`;@Type` or `;?Type` 
-
-## Category types
-
-### Default
-
-`;@Default`
-
-Default categories are clickable in the category list.
-
-If a category type is not declared, eg. `;@ | Property Value | ... ` Settings will automatically use Default.
-
-### About
-
-`;@About`
-
-The list item for About categories is large, bold and clickable.
-
-About categories are usually used as the first category, with [Info](#info) variables to provide information about the host skin.
-
-### Topic
-
-`;@Topic`
-
-The list item for Topic categories is small and not clickable.
-
-Topic categories are usually used as dividers in the category list.
-
-## Category properties
-
-All [general properties](#general-properties) apply.
-
 ### Icon
 
 `|Icon [\x<hex>]|`
 
 Settings uses the [Segoe MDL 2 Assets](https://docs.microsoft.com/en-us/windows/uwp/design/style/segoe-ui-symbol-font#how-do-i-get-this-font) font for Icons. You can change this from the internal settings (to [Font Awesome](https://fontawesome.com/) for example, but then you'll have to include Font Awesome in your skin).
 
-To get the <hex> code, refer to [Microsoft's documentation](https://docs.microsoft.com/en-us/windows/uwp/design/style/segoe-ui-symbol-font).
+Refer to [Microsoft's documentation](https://docs.microsoft.com/en-us/windows/uwp/design/style/segoe-ui-symbol-font) for a complete list of the hex codes and Icons you can use.
 
-You must include the opening `[\x` and closing `]` as shown in the syntax. Notice that Rainmeter only accepts 4-digit hex codes (only emojis etc. are affected by this exclusion).
+You must include the opening `[\x` and closing `]` as shown in the syntax. `Icon [\xE790]` is valid, `Icon E790` is not valid.
 
-## Variable types
+## Category properties
 
-### String
-
-`;?String` or `;? `
-
-String variables are displayed using a [String](https://docs.rainmeter.net/manual/meters/string/) meter and controlled with [InputText](https://docs.rainmeter.net/manual/plugins/inputtext/).
-
-If a variable type is not declared, eg. `;? | Property Value | ... ` Settings will automatically use String.
-
-### Integer
-
-`;?Integer`
-
-Integer variables are displayed using a [String](https://docs.rainmeter.net/manual/meters/string/) meter and controlled with [InputText](https://docs.rainmeter.net/manual/plugins/inputtext/).
-
-Ingeger variables have [InputNumber](https://docs.rainmeter.net/manual/plugins/inputtext/#InputNumber) set to `1` which will make the InputText measure only accept numbers. This doesn't stop the user from typing a `-` minus sign nor a `.` decimal point.
-
-### Color
-
-`;?Color`
-
-Color variables are displaying using a [Shape](https://docs.rainmeter.net/manual/meters/shape/#Ellipse) meter and controlled with [RainRGB](https://forum.rainmeter.net/viewtopic.php?t=6215)
-
-### Toggle
-
-`;?Toggle`
-
-Color variables are displaying using a [Shape](https://docs.rainmeter.net/manual/meters/shape) meter and controlled with a [Shape](https://docs.rainmeter.net/manual/meters/shape) meter.
-
-Toggle variables rely on the value being 0 or 1 and Toggle variables will only change the value to 0 or 1.
-
-
-### Info
-
-`;?Info`
-
-Info variables are special, they do not generate a way to control their value.
-
-Instead, info variables create a string meter that displays the variable key and runs the value on click.
-
-This works surprisingly well since Rainmeter doesn't consider whitespace, nor `\`,`/`,`?` or any other character as invalid in variable keys.
+All [general properties](#general-properties) apply.
 
 ## Variable properties
 
@@ -155,6 +84,105 @@ FontFace=Segoe UI
 read on Github=https://github.com/sceleri/settings/wiki
 ```
 
+# Types
+
+`;@Type` or `;?Type` 
+
+## Category types
+
+If a category type is not declared or is invalid, eg. `;@ |` or `;@Aboot |` Settings will automatically use Default.
+
+### Default
+
+`;@Default`
+
+Default categories are clickable in the category list.
+
+### About
+
+`;@About`
+
+The list item for About categories is large, bold and clickable.
+
+About categories are usually used as the first category, with [Info](#info) variables to provide information about the host skin.
+
+### Topic
+
+`;@Topic`
+
+The list item for Topic categories is small and not clickable.
+
+Topic categories are usually used as dividers in the category list.
+
+## Variable types
+
+If a variable type is not declared or is invalid, eg. `;? |` or `;@Strong |` Settings will automatically use String.
+
+### String
+
+`;?String` or `;? `
+
+String variables are displayed using a [String](https://docs.rainmeter.net/manual/meters/string/) meter and controlled with [InputText](https://docs.rainmeter.net/manual/plugins/inputtext/).
+
+### Integer
+
+`;?Integer`
+
+Integer variables are displayed using a [String](https://docs.rainmeter.net/manual/meters/string/) meter and controlled with [InputText](https://docs.rainmeter.net/manual/plugins/inputtext/).
+
+Integer variables have [InputNumber](https://docs.rainmeter.net/manual/plugins/inputtext/#InputNumber) set to `1` which will make the InputText measure only accept numbers.
+
+Notice:
+ * This doesn't stop the user from typing a `.` decimal point.
+ * This does stop the user from typing a `-` negative sign.
+ * Yes this does make the Type name of Integer very unclear.
+
+### Color
+
+`;?Color`
+
+Color variables are displayed using a [Shape](https://docs.rainmeter.net/manual/meters/shape/#Ellipse) meter and controlled with [RainRGB](https://forum.rainmeter.net/viewtopic.php?t=6215)
+
+Notice: 
+ * RainRGB will keep the current Alpha value of your color. I'm looking into better options.
+
+### Toggle
+
+`;?Toggle`
+
+Color variables are displayed using a [Shape](https://docs.rainmeter.net/manual/meters/shape) meter and controlled with the same [Shape](https://docs.rainmeter.net/manual/meters/shape) meter.
+
+Toggle variables rely on the value being 0 or 1 and Toggle variables can only change the value to 0 or 1.
+
+#### Notice: 
+Sometimes your variable is called something like "Enable WebParser" but it will control, for example a [Disabled](https://docs.rainmeter.net/manual/measures/general-options/#Disabled) option. This leads to conflict when the variable value is 1, the measure is `Disabled=1` (aka OFF) and the Toggle meter displaying the ON state. 
+
+To get around this, add another variable, let Settings control that one and use it inverted in your original variables value. Settings will not parse a meter for the original variable and you don't have to change your code. This works because settings only uses the first Key=Value pair under the variable declaration.
+
+Example: 
+
+```ini
+;?Toggle | Name Enable WebParser 
+s_DisableWebParser=1
+EnableWebParser=(#s_DisableWebParser# - 1)
+```
+
+### Info
+
+`;?Info`
+
+Info variables are special, they do not generate a way to control their value.
+
+Instead, info variables create a string meter that displays the variable key and runs the value on click. This works surprisingly well since Rainmeter doesn't consider whitespace, nor `\`,`/`,`?` or any other character as invalid in variable keys.
+
+Example: 
+```ini
+;?Info | Name GitHub | Link 1
+Settings on GitHub=https://github.com/sceleri/settings
+```
+
+See [Link](#link) to control how your Info variables appear.
+
 # Syntax caveats
 
 You can use normal comments (lines that begin with `;`). Just avoid using `;@` and `;?` in the comment.
@@ -165,5 +193,5 @@ If a variable file has variables before the first category declaration, those va
 
 If a declared variable has undeclared variables under it, those variables are ignored. This could be called a feature.
 
-If the variable file doesn't contain a category declaration, Settings will log a very rude error. This will be replaced with defaulting the parser to String variables.
+If the variable file doesn't contain a category declaration, Settings will not generate a skin. Or it will but it'll just be a rectangle. Can't remember which.
 
